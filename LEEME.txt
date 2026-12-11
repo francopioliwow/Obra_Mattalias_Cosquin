@@ -1,0 +1,15 @@
+CARNAVAL — JORGE ALBERTO MATTALÍA | VERSIÓN 5
+
+Descomprimir TODO el ZIP en una carpeta nueva. Desde PowerShell, en esa carpeta:
+python -m http.server 8080
+Abrir http://localhost:8080 en Chrome. Si estaba activo el servidor anterior, detenerlo con Ctrl+C y volver a iniciarlo en la carpeta nueva. Recargar con Ctrl+F5.
+
+Se incluyen index.html, style.css, app.js y todos los recursos locales. No requiere npm ni CDN. Para GitHub Pages subir el contenido completo de la carpeta a la raíz del repositorio, no solamente el HTML. Los videos son H.264 con audio AAC-LC cuando tienen audio. Se mantuvieron los videos sin audio originales. Los documentos originales tienen visor de páginas completo y opción para abrir PDF.
+
+Revisión V2: rutas JPEG, orientación de La Flor Exacta, tamaños móviles, archivo familiar con fotos y descripciones, galería de revelación, modales de documentos, iconos de contacto y logo de Creativo Soluciones. Comprobación de archivos y sintaxis JavaScript realizada. Prueba visual y reproducción en Safari/iPhone real pendientes.
+
+V3: La Flor Exacta sin fotos superpuestas, flechas circulares, título de memoria antes de la foto en móvil y tres registros de Jordy Vivas en anchos de hasta 900 px. En escritorio se conservan los cuatro.
+
+V4: La casa por dentro usa Window Grid, con revelación desde las esquinas, composición escalonada y apertura de fotos en el visor original. Implementación nativa sin dependencias externas, con animación al entrar en pantalla y soporte para movimiento reducido.
+
+V5: La Flor Exacta usa carrusel lateral con fotografías contiguas, desplazamiento circular continuo, controles redondos, navegación táctil y ampliación de la fotografía central. Sin dependencias externas.
