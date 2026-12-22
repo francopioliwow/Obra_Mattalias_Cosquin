@@ -147,3 +147,46 @@
 .itinerant-gallery .editorial-photo img{aspect-ratio:3/4;object-fit:contain;max-height:580px}
 .photo-credits{margin:0 0 20px;font-size:13px;line-height:1.6;color:var(--muted)}
 @media(max-width:600px){.compact-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.compact-gallery figcaption{font-size:11px}.itinerant-gallery .editorial-photo img{max-height:none}.home-poem figcaption{margin-top:18px}}
+
+/* V9 — Author's testimony, recovered voice and discreet music control. */
+.author-testimony{margin:clamp(46px,7vw,95px) auto;max-width:880px;padding:clamp(25px,4.5vw,56px) clamp(20px,5vw,62px);border-block:1px solid var(--line);background:#e9dfce}
+.author-testimony .eyebrow{color:var(--rust);margin-bottom:22px}
+.author-testimony blockquote{font:italic clamp(1.22rem,2.3vw,1.9rem)/1.58 var(--serif);margin:0;letter-spacing:-.01em}
+.author-testimony .author-testimony-final{font-style:normal;font-size:clamp(1.6rem,3.4vw,2.65rem);line-height:1.15;color:var(--rust);margin-top:24px}
+.author-testimony figcaption{margin-top:22px;font:italic 1.1rem/1.4 var(--serif);color:var(--muted)}
+.voice-archive{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,60px);margin:clamp(38px,6vw,72px) 0;padding:clamp(22px,4vw,44px) 0;border-block:1px solid #e8dfd03d}
+.voice-copy .eyebrow{color:#d4aa76}
+.voice-copy h3{margin:12px 0 14px}
+.voice-copy p{color:#d5cfc3}
+.voice-player{min-width:0;padding:18px 20px;background:#f2ebdd;color:#292823;border-left:3px solid #d4aa76}
+.voice-player-label{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:12px;margin-bottom:12px}
+.voice-player-label span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.voice-player audio{display:block;width:100%;max-width:100%;height:46px;min-width:0}
+.audio-credits{font-size:12px;color:var(--muted);margin:0 0 20px;line-height:1.65}
+.music-toggle{position:fixed;z-index:25;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:52px;padding:9px 15px 9px 12px;border:1px solid #8b7b67;border-radius:5px;background:#292823;color:#f2ebdd;box-shadow:0 4px 14px #16151035;text-align:left;transition:background .2s,color .2s}
+.music-toggle:hover{background:#433a30}
+.music-toggle:focus-visible{outline:2px solid #d4aa76;outline-offset:3px}
+.music-icon{width:24px;height:24px;flex:none}
+.music-toggle-copy{display:grid;gap:2px;line-height:1.15}
+.music-toggle-copy strong{font-size:12px;font-weight:600}
+.music-toggle-copy>span{font-size:10px;color:#d9c4a6}
+.music-slash{position:absolute;left:12px;top:calc(50% - 12px);width:24px;height:24px;filter:drop-shadow(0 1px 1px #292823)}
+.music-toggle.music-on .music-slash,.music-toggle.music-suspended .music-slash{display:none}
+.music-toggle.music-on .music-icon{color:#d4aa76}
+.visit a[href^="tel:"]{text-underline-offset:3px}
+@media(max-width:720px){.voice-archive{grid-template-columns:1fr;gap:22px}.voice-player{padding:16px 12px}.music-toggle{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));min-height:46px;padding:7px 12px 7px 10px;gap:8px}.music-slash{left:10px}.music-toggle-copy strong{font-size:11px}.music-toggle-copy>span{font-size:10px}footer{padding-bottom:88px}}
+
+/* V10 — Two original photographs of Carnaval, with art-directed framing. */
+.hero-media{position:absolute;inset:0;z-index:-2;background:#302823;overflow:hidden}
+.hero-media .hero-mural{z-index:0;opacity:0;animation:none;transform:none;object-fit:cover;object-position:center;transition:opacity 1.25s ease;pointer-events:none}
+.hero-media .hero-mural.is-active{opacity:1}
+.hero-media .hero-mural-portrait{object-fit:contain;object-position:right center}
+.hero-mural-controls{display:none;position:absolute;top:clamp(14px,3vw,32px);right:clamp(14px,3vw,32px);z-index:4;gap:3px;background:#292823df;border:1px solid #ffffff40;padding:3px;border-radius:4px;color:#fff4e3}
+.js .hero-mural-controls{display:flex}
+.hero-mural-controls button{min-height:42px;min-width:42px;border:1px solid transparent;border-radius:2px;padding:5px 10px;background:transparent;color:inherit;font-size:12px;display:grid;place-items:center;white-space:nowrap}
+.hero-mural-controls button[aria-pressed="true"]{background:#f2ebdd;color:#292823}
+.hero-mural-controls button:hover:not([aria-pressed="true"]){background:#ffffff20}
+.hero-mural-controls button:focus-visible{outline:2px solid #dca86e;outline-offset:1px}
+.hero.hero-portrait-active .hero-shade{background:linear-gradient(90deg,#251c18 0%,#251c18e8 24%,#251c1866 55%,#251c1800 85%),linear-gradient(0deg,#251c1877,transparent 50%)}
+@media(max-width:900px){.hero{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:calc(100svh - var(--header-height));background:#302823;overflow:hidden}.hero-media{position:relative;inset:auto;z-index:0;flex:none;height:clamp(235px,47svh,520px);width:100%;background:#292823}.hero-media .hero-mural,.hero-media .hero-mural-portrait{object-fit:contain;object-position:center}.hero-shade{display:none}.hero-copy{position:relative;padding:clamp(26px,5vw,42px) 20px 58px;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.hero-mural-controls{top:10px;right:10px}.hero-credit{bottom:12px;left:20px;right:20px;text-align:left}.hero h1{line-height:.95}}
+@media(prefers-reduced-motion:reduce){.hero-media .hero-mural{transition:none!important}}
