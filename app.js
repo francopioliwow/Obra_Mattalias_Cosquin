@@ -145,7 +145,26 @@ const reveal=document.querySelectorAll('.reveal,.gallery-reveal');if('Intersecti
     play.innerHTML=automatic?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>';
     if(automatic&&visible&&!document.hidden)timer=setInterval(()=>display((current+1)%images.length),8500);
   };
-  buttons.forEach((button,i)=>button.addEventListener('click',()=>{automatic=false;display(i);sync()}));
+  const choose=index=>{display((index+images.length)%images.length);sync()};
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>choose(i)));
+  hero.querySelector('.hero-arrow-prev').addEventListener('click',()=>choose(current-1));
+  hero.querySelector('.hero-arrow-next').addEventListener('click',()=>choose(current+1));
+  hero.querySelector('.hero-mural-controls').addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();choose(current+(e.key==='ArrowLeft'?-1:1))}
+  });
+  const media=hero.querySelector('.hero-media');
+  let touch=null;
+  media.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){touch=null;return}
+    touch={x:e.touches[0].clientX,y:e.touches[0].clientY};
+  },{passive:true});
+  media.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+  media.addEventListener('touchend',e=>{
+    if(!touch)return;
+    const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;
+    touch=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>1.25*Math.abs(dy))choose(current+(dx<0?1:-1));
+  },{passive:true});
   play.addEventListener('click',()=>{automatic=!automatic;sync()});
   document.addEventListener('visibilitychange',sync);
   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15}).observe(hero);

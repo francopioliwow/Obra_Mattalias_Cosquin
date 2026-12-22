@@ -190,3 +190,21 @@
 .hero.hero-portrait-active .hero-shade{background:linear-gradient(90deg,#251c18 0%,#251c18e8 24%,#251c1866 55%,#251c1800 85%),linear-gradient(0deg,#251c1877,transparent 50%)}
 @media(max-width:900px){.hero{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:calc(100svh - var(--header-height));background:#302823;overflow:hidden}.hero-media{position:relative;inset:auto;z-index:0;flex:none;height:clamp(235px,47svh,520px);width:100%;background:#292823}.hero-media .hero-mural,.hero-media .hero-mural-portrait{object-fit:contain;object-position:center}.hero-shade{display:none}.hero-copy{position:relative;padding:clamp(26px,5vw,42px) 20px 58px;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.hero-mural-controls{top:10px;right:10px}.hero-credit{bottom:12px;left:20px;right:20px;text-align:left}.hero h1{line-height:.95}}
 @media(prefers-reduced-motion:reduce){.hero-media .hero-mural{transition:none!important}}
+
+/* V11 — Gallery-style carousel: arrows, dots and mobile swipe. */
+.hero-mural-controls{inset:0;width:100%;height:100%;border:0;border-radius:0;padding:0;background:none;pointer-events:none}
+.js .hero-mural-controls{display:block}
+.hero-mural-controls button{pointer-events:auto;display:grid;place-items:center;border:0;color:#fff4e3;padding:0;min-height:44px;min-width:44px;border-radius:50%}
+.hero-mural-controls .hero-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;background:#29282399;border:1px solid #ffffff66;box-shadow:0 2px 10px #0002}
+.hero-mural-controls .hero-arrow:hover{background:#292823de}
+.hero-arrow-prev{left:clamp(10px,2vw,28px)}
+.hero-arrow-next{right:clamp(10px,2vw,28px)}
+.hero-carousel-pagination{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:0;border-radius:30px;background:#292823b3;padding:0 5px;pointer-events:auto}
+.hero-mural-controls .hero-dot{min-width:36px;min-height:36px;width:36px;height:36px;background:transparent}
+.hero-dot span{width:7px;height:7px;border-radius:50%;background:#fff4e3a6;transition:width .25s,background .25s}
+.hero-mural-controls .hero-dot[aria-pressed="true"]{background:transparent}
+.hero-dot[aria-pressed="true"] span{width:17px;background:#fff4e3;border-radius:8px}
+.hero-mural-controls .hero-carousel-play{min-width:36px;min-height:36px;width:36px;height:36px;background:transparent}
+.hero-mural-controls .hero-dot:hover,.hero-mural-controls .hero-carousel-play:hover{background:#ffffff18}
+.hero-media{touch-action:pan-y pinch-zoom}
+@media(max-width:900px){.hero-mural-controls{inset:0 0 auto;height:clamp(235px,47svh,520px)}.hero-mural-controls .hero-arrow{width:44px;height:44px}.hero-arrow-prev{left:8px}.hero-arrow-next{right:8px}.hero-carousel-pagination{bottom:9px}}
