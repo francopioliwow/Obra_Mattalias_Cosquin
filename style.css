@@ -112,3 +112,38 @@
 .creative-v6 .creative-links svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .creative-v6 .creative-links a:hover{text-decoration:underline}
 @media(max-width:640px){.creative.creative-v6{flex-direction:column;align-items:center;text-align:center;gap:12px}.creative-v6 .creative-brand{text-align:left}.creative-v6 .creative-links{justify-content:center;gap:4px 13px}.creative-v6 .creative-links a{min-height:36px}}
+
+/* V7 — Autoría y nuevos capítulos de CasaRitual. */
+.hero-author .author-label{display:block;font:600 11px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.18em;color:inherit;margin-bottom:6px}
+.hero-collaborators{font-size:clamp(.86rem,1.7vw,1.05rem);margin-top:8px;color:#f8efdf}
+.facts .fact-author strong{font:600 clamp(1.45rem,2.8vw,2.1rem)/1.12 var(--serif);display:block;color:var(--rust)}
+.program-title{margin-top:1.25em}
+.editorial-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,30px);margin-top:24px}
+.editorial-gallery figure{min-width:0}
+.editorial-photo{display:block;width:100%;border:0;padding:0;background:transparent;overflow:hidden}
+.editorial-photo img{width:100%;height:clamp(180px,26vw,330px);object-fit:cover;transition:transform .6s ease}
+.editorial-photo:hover img{transform:scale(1.035)}
+.editorial-gallery figcaption{margin-top:10px;font-size:12px}
+.education{padding-bottom:clamp(36px,6vw,80px)}
+.visit{padding-top:clamp(36px,6vw,80px)}
+/* Normalize the pale paper of the existing logo to white before multiplying.
+   White becomes visually transparent on the section background. */
+.casa-logo{filter:brightness(1.1);mix-blend-mode:multiply}
+@media(max-width:600px){.editorial-gallery{grid-template-columns:1fr}.editorial-photo img{height:auto;max-height:420px;object-fit:contain}.hero-collaborators{max-width:31ch}}
+@media(prefers-reduced-motion:reduce){.editorial-photo img{transition:none}}
+
+.timeline .timeline-topic{color:#d4aa76;letter-spacing:.035em;font:clamp(1.2rem,2.1vw,1.6rem)/1.2 var(--serif)}
+
+/* V8 — Nuevos registros de CasaRitual y texto original de Pabla */
+.home-poem{width:min(100%,740px);margin:clamp(40px,7vw,105px) auto;padding:clamp(24px,5vw,58px) 0;border-block:1px solid var(--line);text-align:left}
+.home-poem blockquote{font:italic clamp(1.3rem,2.8vw,2.2rem)/1.55 var(--serif);letter-spacing:-.01em;margin:0}
+.home-poem strong{display:block;font-weight:400;margin-top:.6em;color:var(--rust)}
+.home-poem figcaption{font:italic 1.15rem/1.3 var(--serif);margin-top:24px;color:var(--muted)}
+.compact-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,30px)}
+.compact-gallery .editorial-photo{border-radius:0;background:transparent}
+.compact-gallery .editorial-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.compact-gallery figcaption{line-height:1.4;overflow-wrap:anywhere}
+.itinerant-gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-inline:auto}
+.itinerant-gallery .editorial-photo img{aspect-ratio:3/4;object-fit:contain;max-height:580px}
+.photo-credits{margin:0 0 20px;font-size:13px;line-height:1.6;color:var(--muted)}
+@media(max-width:600px){.compact-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.compact-gallery figcaption{font-size:11px}.itinerant-gallery .editorial-photo img{max-height:none}.home-poem figcaption{margin-top:18px}}
