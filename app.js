@@ -1,4 +1,4 @@
-(()=>{'use strict';const $=s=>document.querySelector(s), img='assets/images/', vid='assets/videos/';const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.add('js');const dialog=$('#lightbox'),viewer=$('#viewer');function openViewer(src,caption,type='image'){viewer.replaceChildren();let node=document.createElement(type==='video'?'video':'img');if(type==='video'){node.controls=true;node.playsInline=true;node.setAttribute('playsinline','');node.preload='metadata';const source=document.createElement('source');source.src=src;source.type='video/mp4';node.append(source);node.addEventListener('error',()=>{const msg=document.createElement('p');msg.textContent='No se pudo cargar el video. ';const link=document.createElement('a');link.href=src;link.textContent='Abrir archivo MP4';msg.append(link);viewer.append(msg)},{once:true});}else{node.alt=caption;node.src=src;}viewer.append(node);$('#viewer-caption').textContent=caption;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');if(type==='video'){node.load();node.play().catch(()=>{});}}function closeViewer(){const v=viewer.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(x=>x.remove());v.load();}if(typeof dialog.close==='function')dialog.close();else{dialog.removeAttribute('open');viewer.replaceChildren()}}dialog.querySelector('.close').onclick=closeViewer;dialog.addEventListener('click',e=>{if(e.target===dialog)closeViewer()});dialog.addEventListener('close',()=>viewer.replaceChildren());$('[data-open=mural]').onclick=()=>openViewer(img+'mural.jpg','Carnaval · Fotografía del mural');
+(()=>{'use strict';const $=s=>document.querySelector(s), img='assets/images/', vid='assets/videos/';const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.add('js');const dialog=$('#lightbox'),viewer=$('#viewer');function openViewer(src,caption,type='image'){viewer.replaceChildren();let node=document.createElement(type==='video'?'video':'img');if(type==='video'){node.controls=true;node.playsInline=true;node.setAttribute('playsinline','');node.preload='metadata';const source=document.createElement('source');source.src=src;source.type='video/mp4';node.append(source);node.addEventListener('error',()=>{const msg=document.createElement('p');msg.textContent='No se pudo cargar el video. ';const link=document.createElement('a');link.href=src;link.textContent='Abrir archivo MP4';msg.append(link);viewer.append(msg)},{once:true});}else{node.alt=caption;node.src=src;}viewer.append(node);$('#viewer-caption').textContent=caption;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');if(type==='video'){node.load();node.play().catch(()=>{});}}function closeViewer(){const v=viewer.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(x=>x.remove());v.load();}if(typeof dialog.close==='function')dialog.close();else{dialog.removeAttribute('open');viewer.replaceChildren()}}dialog.querySelector('.close').onclick=closeViewer;dialog.addEventListener('click',e=>{if(e.target===dialog)closeViewer()});dialog.addEventListener('close',()=>viewer.replaceChildren());document.querySelectorAll('[data-open=mural]').forEach(button=>button.onclick=()=>openViewer(img+button.dataset.muralFile,button.dataset.muralCaption));
 function videos(id,entries){const root=$(id);entries.forEach(([file,title,sub])=>{const b=document.createElement('button');b.className='video-item';if(file==='pena-4')b.classList.add('desktop-extra');b.type='button';b.innerHTML=`<span class="video-poster"><img loading="lazy" src="${img+file}.jpg" alt=""><span class="play"><span aria-hidden="true">▶</span></span></span><strong>${title}</strong><small>${sub}</small>`;b.setAttribute('aria-label','Reproducir '+title);b.onclick=()=>openViewer(vid+file+'.mp4',title+' · '+sub,'video');root.append(b)})}videos('#restoration',[['restauracion-1','Primer día','Inicio de la recuperación'],['restauracion-2','Segundo día','El regreso de Ricardo Geri'],['restauracion-3','Tercer día','Trabajo de restauración'],['restauracion-4','El proceso continúa','Registro complementario']]);videos('#memory-videos',[['memoria-1','La Flor Exacta','Archivo Provincial de la Memoria'],['memoria-2','La obra y la memoria','Registro de la exposición']]);videos('#music-videos',[['concierto','Paola Bernal','Concierto en CasaRitual'],['pena-1','Jordy Vivas','Sonidos andinos']]);
 const art=[['archivo-3-3.jpg','La Flor Exacta · material gráfico'],['archivo-3-1.jpg','Folleto de exposición'],['archivo-3-2.jpg','Folleto de exposición · otra vista'],['archivo-1-3.jpg','Registro fotográfico de la muestra'],['archivo-1-4.jpg','Registro en el Archivo Provincial de la Memoria']];const gallery=$('#art-gallery');
 // V5 — lateral exhibition carousel, adapted from the supplied 21st.dev reference.
@@ -75,7 +75,7 @@ const reveal=document.querySelectorAll('.reveal,.gallery-reveal');if('Intersecti
     toggle.setAttribute('aria-label',(on?'Desactivar':'Activar')+' música: Los pájaros de Mattalía, José Luis Aguirre');
     status.textContent=audible?'Desactivar':suspended?'En pausa':failed?'Activar':'Activar';
   };
-  const stopMusic=()=>{attempt++;music.pause();sync()};
+  const stopMusic=()=>{attempt++;music.autoplay=false;music.pause();sync()};
   const tryMusic=()=>{
     if(!wanted||owner){sync();return}
     const token=++attempt;
@@ -87,8 +87,9 @@ const reveal=document.querySelectorAll('.reveal,.gallery-reveal');if('Intersecti
       sync();
     }).catch(()=>{
       if(token!==attempt)return;
-      // Browsers can require the visitor to press the music control first.
-      wanted=false;failed=true;sync();
+      // Preserve autoplay intent even when the browser requires an interaction.
+      // A real pointer or keyboard gesture below retries playback automatically.
+      failed=true;sync();
     });
     sync();
   };
@@ -98,6 +99,7 @@ const reveal=document.querySelectorAll('.reveal,.gallery-reveal');if('Intersecti
   });
   music.addEventListener('play',()=>{if(!wanted||owner)music.pause();sync()});
   music.addEventListener('pause',sync);
+  music.addEventListener('playing',()=>{failed=false;sync()});
   music.addEventListener('error',()=>{wanted=false;failed=true;sync()});
   const isOther=target=>target instanceof HTMLMediaElement&&target!==music;
   document.addEventListener('play',e=>{
@@ -120,7 +122,20 @@ const reveal=document.querySelectorAll('.reveal,.gallery-reveal');if('Intersecti
   document.getElementById('lightbox')?.addEventListener('close',()=>{
     if(owner&&owner.tagName==='VIDEO'){const video=owner;owner=null;video.pause();if(wanted)tryMusic();else sync()}
   });
-  // Attempt audible autoplay; keep the explicit button available if blocked.
+  // Retry from a genuine activation if audible autoplay was refused. Do not
+  // interfere with the music toggle, the archival recording or video controls.
+  const unlockMusic=e=>{
+    if(!e.isTrusted||!wanted||owner||!music.paused)return;
+    if(e.type==='keydown'&&(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.key==='Escape'||e.key==='Tab'))return;
+    const target=e.target instanceof Element?e.target:null;
+    if(target?.closest('#music-toggle,audio,video,.video-item,#lightbox,.voice-player'))return;
+    failed=false;tryMusic();
+  };
+  document.addEventListener('click',unlockMusic,true);
+  document.addEventListener('touchend',unlockMusic,{capture:true,passive:true});
+  document.addEventListener('keydown',unlockMusic,true);
+  // The HTML autoplay attribute starts loading before this controller runs.
+  // Explicit playback covers browsers which allow script-triggered autoplay.
   tryMusic();
 })();
 
