@@ -228,3 +228,44 @@
   .mural-pair .mural-view:nth-child(2){width:min(100%,540px);margin-inline:auto}
   .hero-media .hero-mural-portrait{inset:8px 0;width:100%;height:calc(100% - 16px);object-fit:contain;object-position:center}
 }
+
+/* Restauración y Experiencia Ritual · enero de 2027 */
+.restoration-honor{margin:clamp(30px,5vw,65px) 0 35px;padding:clamp(24px,4vw,48px) 0;border-block:1px solid #f7eadd66}
+.restoration-honor .eyebrow{color:#f4d5ae}
+.restoration-honor h3{font-size:clamp(2.05rem,4.9vw,4.5rem);line-height:1.15;margin:14px 0 24px;max-width:1000px}
+.restoration-honor h3 span{color:#e5b77d}
+.restoration-honor .lead{max-width:840px}
+.restoration-honor .lead strong{font-weight:600}
+.restoration-honor .restoration-thanks{font-weight:600;color:#ffe3bd;margin-top:24px}
+.restoration-context .small-note{font-size:13px;margin-top:22px}
+.book-photo-credit{font-size:11px;letter-spacing:.13em;font-weight:600;margin:-10px 0 20px}
+.ritual-2027{background:#ede4d2;border-bottom:1px solid var(--line)}
+.ritual-intro{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(32px,7vw,100px);margin:32px 0 50px}
+.ritual-poster{max-width:471px;margin:0 auto;width:100%;border:1px solid #bcb0a0;box-shadow:0 15px 38px #35271715}
+.ritual-poster img{width:100%;height:auto}
+.ritual-copy h2{margin-bottom:24px}
+.ritual-copy h2 em{color:var(--rust)}
+.ritual-copy .lead{margin-bottom:12px}
+.ritual-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;background:var(--rust);color:#fff3e2;text-decoration:none;padding:14px 22px;margin-top:26px;font-size:14px;line-height:1.4}
+.ritual-cta:hover{background:#542b23}
+.ritual-cta:focus-visible,.ritual-group a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
+.ritual-program{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,6vw,76px);border-bottom:1px solid var(--line)}
+.ritual-group{min-width:0;border-top:1px solid var(--line);padding:25px 0 30px}
+.ritual-group h4{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.2;margin-bottom:15px;color:var(--rust)}
+.ritual-group ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ritual-group a{font-size:14px;text-decoration-color:#a28b73;text-underline-offset:3px;overflow-wrap:anywhere}
+.ritual-group a:hover{color:var(--rust)}
+.ritual-closing{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;margin-top:36px;align-items:start}
+.ritual-closing strong{font-family:var(--serif);font-size:1.35rem}
+.ritual-closing p{margin-top:8px}
+nav .agenda-nav{color:var(--rust);font-weight:600;white-space:nowrap}
+@media(max-width:720px){
+ .ritual-intro,.ritual-program,.ritual-closing{grid-template-columns:1fr}
+ .ritual-intro{gap:28px}
+ .ritual-copy{grid-row:1}
+ .ritual-poster{max-width:360px}
+ .ritual-group{padding:20px 0}
+ .ritual-copy h2{font-size:clamp(3rem,12vw,5.5rem)}
+ .restoration-honor .lead{font-size:1.3rem}
+}
+@media(max-width:420px){#topbar nav{gap:7px}#topbar nav a{font-size:10px}#topbar .brand{font-size:15px}#topbar .brand span{font-size:5.5px}#topbar{gap:8px}}
